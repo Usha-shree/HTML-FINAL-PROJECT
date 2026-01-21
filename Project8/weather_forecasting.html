@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Weather App</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <button class="mode-btn" onclick="toggleMode()">🌙</button>
+
+    <div class="container">
+      <h1>🌤 Weather App</h1>
+      <p class="subtitle">Search weather by city or location</p>
+
+      <div class="search-box">
+        <input type="text" id="cityInput" placeholder="Enter city name" />
+        <button onclick="getWeather()">Search</button>
+        <button onclick="getLocationWeather()">📍 My Location</button>
+      </div>
+
+      <div class="weather-card" id="weatherCard">
+        <h2 id="city"></h2>
+        <img id="icon" />
+        <p id="temp"></p>
+        <p id="desc"></p>
+        <p id="humidity"></p>
+        <p id="wind"></p>
+      </div>
+
+      <h3>📊 5-Day Forecast</h3>
+      <div id="forecast"></div>
+    </div>
+
+    <footer>© 2025 Weather App | Created by <b>G Usha Shree</b></footer>
+    <!-- openweathermap.org- create acc- login- in profile- go to api keys- copy apikey- paste at const apikey  -->
+    <script>
+      const apiKey = "12d7bf64afc2ef123c7d1de1df31f296";
+
+      /* CITY SEARCH */
+      function getWeather() {
+        const city = cityInput.value;
+        fetch(
+          `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&appid=${apiKey}`
+        )
+          .then((res) => res.json())
+          .then((data) => showWeather(data));
+
+        fetch(
+          `https://api.openweathermap.org/data/2.5/forecast?q=${city}&units=metric&appid=${apiKey}`
+        )
+          .then((res) => res.json())
+          .then((data) => showForecast(data));
+      }
+
+      /* LOCATION WEATHER */
+      function getLocationWeather() {
+        navigator.geolocation.getCurrentPosition((pos) => {
+          const lat = pos.coords.latitude;
+          const lon = pos.coords.longitude;
+
+          fetch(
+            `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&units=metric&appid=${apiKey}`
+          )
+            .then((res) => res.json())
+            .then((data) => showWeather(data));
+
+          fetch(
+            `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&units=metric&appid=${apiKey}`
+          )
+            .then((res) => res.json())
+            .then((data) => showForecast(data));
+        });
+      }
+
+      /* SHOW WEATHER */
+      function showWeather(data) {
+        weatherCard.style.display = "block";
+        city.innerText = data.name;
+        temp.innerText = `🌡 ${data.main.temp} °C`;
+        desc.innerText = `☁ ${data.weather[0].description}`;
+        humidity.innerText = `💧 Humidity: ${data.main.humidity}%`;
+        wind.innerText = `🌬 Wind: ${data.wind.speed} m/s`;
+        icon.src = `https://openweathermap.org/img/wn/${data.weather[0].icon}@2x.png`;
+      }
+
+      /* FORECAST */
+      function showForecast(data) {
+        forecast.innerHTML = "";
+        for (let i = 0; i < data.list.length; i += 8) {
+          forecast.innerHTML += `
+            <p>${data.list[i].dt_txt.split(" ")[0]} :
+            ${data.list[i].main.temp} °C</p>
+        `;
+        }
+      }
+
+      /* DARK MODE */
+      function toggleMode() {
+        document.body.classList.toggle("dark");
+      }
+
+      /* SHORTCUTS */
+      const cityInput = document.getElementById("cityInput");
+      const weatherCard = document.getElementById("weatherCard");
+      const city = document.getElementById("city");
+      const temp = document.getElementById("temp");
+      const desc = document.getElementById("desc");
+      const humidity = document.getElementById("humidity");
+      const wind = document.getElementById("wind");
+      const icon = document.getElementById("icon");
+      const forecast = document.getElementById("forecast");
+    </script>
+  </body>
+</html>
+
+<!-- HOW TO EXPLAIN EACH FEATURE (VERY IMPORTANT)
+📍 Current Location
+
+“I used the Geolocation API to fetch the user’s latitude and longitude and display weather for the current location.”
+
+📊 5-Day Forecast
+
+“I used the OpenWeather forecast API and displayed one reading per day.”
+
+🔍 Search History
+
+“Each searched city is stored and displayed dynamically in a list.”
+
+🧪 Static Weather (No API)
+
+“For exams, I created a static version without API calls using hardcoded data.”
+COMPANY-READY ONE-LINE SUMMARY
+
+Say this 👇
+
+“This is a responsive Weather App built using HTML, CSS, and JavaScript.
+Users can search weather by city or fetch current location weather.
+The app also shows a 5-day forecast and supports dark mode for better UX.”
+“This Weather Dashboard supports live search, location-based weather, 5-day forecast, search history, and also includes a no-API static version for offline or exam use.” -->

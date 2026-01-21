@@ -5,35 +5,91 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Project 1</title>
   </head>
-  <!-- style is used for colors for background and text colors -->
-  <body style="background-color: black; color: darkgrey">
+
+  <body style="background-color: black; color: darkgrey; font-family: Arial">
     <h1>MY MULTIMEDIA BLOG sponsored by TAP ACADEMY &trade;</h1>
+
     <h2>My favourite songs of all time</h2>
+
     <h3>SONG 1 💃</h3>
-    <!-- controls is used to show play, pause, volume, and seek buttons for audio or video -->
-    <audio src="/assets/song1.mp3" controls></audio>
+    <audio controls>
+      <source src="assets/song1.mp3" type="audio/mpeg" />
+    </audio>
+
     <h3>SONG 2 💃</h3>
-    <audio src="/assets/song2.mp3" controls></audio>
+    <audio controls>
+      <source src="assets/song2.mp3" type="audio/mpeg" />
+    </audio>
+
     <h3>SONG 3 💃</h3>
-    <audio src="/assets/song3.mp3" controls></audio>
-    <!-- del is used to strick the words -->
+    <audio controls>
+      <source src="assets/song3.mp3" type="audio/mpeg" />
+    </audio>
+
+    <hr />
+
     <h2>TOP 5 most watched Indian film <del>trailers</del> on YouTube</h2>
 
-    <h3><u>Salaar</u> - 113.2 million and BOX OFFICE COLLECTION : 700 crore</h3>
-    <!-- alt is used when ever we give broken url -->
-    <img
-      height="400"
-      width="350"
-      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQtQSqEa4q8Fq9xp7zSfTfoTlMK7j_xKCdDqGsak3H1xwQNetlVi2x0GzDT5R_K8alxzaY0&s=10"
-      alt="Saalar is busy in another movie"
-    />
-    <!-- instead of controls we can use autoplay so that will automatically play the video -->
-    <video
-      poster="/assets/Saalar_trailer.mp4"
-      height="400"
-      width="900"
-      src="/assets/Saalar_trailer.mp4"
-      controls
-    ></video>
+    <!-- SAALAR -->
+    <h3><u>Salaar</u></h3>
+    <div style="display: flex; gap: 20px; align-items: center">
+      <img
+        src="https://encrypted-tbn2.gstatic.com/images?q=tbn:ANd9GcQtqR7E0nfNEQBDpZasJ04uz-7zpzLGYl0PDNX8oSOLitkl7tGB"
+        width="200"
+        height="300"
+        alt="Salaar Poster"
+      />
+      <video width="600" height="300" controls>
+        <source src="assets/Saalar_trailer.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <hr />
+
+    <!-- HIT 3 -->
+    <h3><u>HIT 3</u></h3>
+    <div style="display: flex; gap: 20px; align-items: center">
+      <img
+        src="https://qqcdnpictest.mxplay.com/pic/988c18a567356c3d28d68b03558250ff/en/16x9/1600x900/test_pic1736412776098.jpg"
+        width="200"
+        height="300"
+        alt="HIT 3 Poster"
+      />
+      <video width="600" height="300" controls>
+        <source src="assets/hit_trailer.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <hr />
+
+    <!-- HANUMAN -->
+    <h3><u>Hanuman</u></h3>
+    <div style="display: flex; gap: 20px; align-items: center">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/en/thumb/b/bb/Hanu_Man_film_Release_poster.jpeg/250px-Hanu_Man_film_Release_poster.jpeg"
+        width="200"
+        height="300"
+        alt="Hanuman Poster"
+      />
+      <video width="600" height="300" controls>
+        <source src="assets/hanuman_trailer.mp4" type="video/mp4" />
+      </video>
+    </div>
+
+    <hr />
+
+    <!-- CUSTODY -->
+    <h3><u>Custody</u></h3>
+    <div style="display: flex; gap: 20px; align-items: center">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/en/thumb/6/6d/Custody_2023_film_poster.jpg/250px-Custody_2023_film_poster.jpg"
+        width="200"
+        height="300"
+        alt="Custody Poster"
+      />
+      <video width="600" height="300" controls>
+        <source src="assets/custody_trailer.mp4" type="video/mp4" />
+      </video>
+    </div>
   </body>
 </html>
